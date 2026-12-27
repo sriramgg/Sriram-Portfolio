@@ -6,9 +6,7 @@
 
 Azure Fundamentals certified | Infrastructure automation | CI/CD | Containerized applications
 
-[![Explore portfolio](https://img.shields.io/badge/EXPLORE%20PORTFOLIO-d4f542?style=for-the-badge&logo=github&logoColor=171915)](https://sriramgg.github.io/Sriram-Portfolio/)
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/sriiram)
-[![Email](https://img.shields.io/badge/CONTACT-24271f?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sriramgg.cloud@gmail.com)
+**[Explore portfolio](https://sriramgg.github.io/Sriram-Portfolio/)** · **[LinkedIn](https://www.linkedin.com/in/sriiram)** · **[Email](mailto:sriramgg.cloud@gmail.com)**
 
 </div>
 
