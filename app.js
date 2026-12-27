@@ -89,6 +89,38 @@ function fitField(layer){
   layer.ctx.setTransform(dpr,0,0,dpr,0,0);
   paintField(layer,ambientClock);
 }
+// Compact, high-contrast infrastructure pictograms drawn directly on the canvas.
+function paintInfraIcon(ctx,type,x,y,size,dark,opacity){
+  ctx.save();ctx.translate(x,y);ctx.scale(size/24,size/24);ctx.globalAlpha=opacity;
+  ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);
+  ctx.fillStyle=dark?'rgba(24,36,20,.94)':'rgba(241,240,233,.94)';ctx.fill();
+  ctx.strokeStyle=dark?'#d7ef94':'#40511e';ctx.lineWidth=1.85;ctx.lineCap='round';ctx.lineJoin='round';
+  const line=(...points)=>{ctx.moveTo(points[0],points[1]);for(let i=2;i<points.length;i+=2)ctx.lineTo(points[i],points[i+1])};
+  ctx.beginPath();
+  switch(type){
+    case 0: // cloud
+      ctx.moveTo(-7,6);ctx.bezierCurveTo(-13,6,-13,-3,-7,-3);ctx.bezierCurveTo(-6,-11,4,-11,6,-4);
+      ctx.bezierCurveTo(12,-5,14,6,7,6);ctx.closePath();break;
+    case 1: // stacked server rack
+      ctx.rect(-9,-8,18,7);ctx.rect(-9,1,18,7);
+      line(-6,-4,-4,-4);line(1,-4,6,-4);line(-6,5,-4,5);line(1,5,6,5);break;
+    case 2: // container / package
+      line(0,-9,9,-4,9,5,0,10,-9,5,-9,-4,0,-9);
+      line(-9,-4,0,1,9,-4);line(0,1,0,10);line(-4,-6,4,-1);break;
+    case 3: // database cylinder
+      ctx.ellipse(0,-7,8,3.5,0,0,Math.PI*2);
+      ctx.moveTo(-8,-7);ctx.lineTo(-8,6);ctx.ellipse(0,6,8,3.5,0,Math.PI,0,true);ctx.lineTo(8,-7);
+      ctx.moveTo(-8,-.5);ctx.ellipse(0,-.5,8,3.5,0,Math.PI,0,true);break;
+    case 4: // network topology
+      line(-7,-4,0,5,7,-4);line(-7,-4,7,-4);
+      for(const [nx,ny] of [[-7,-5],[7,-5],[0,7]]){ctx.moveTo(nx+3,ny);ctx.arc(nx,ny,3,0,Math.PI*2)}
+      break;
+    case 5: // load balancer
+      ctx.rect(-3,-10,6,5);ctx.rect(-10,5,6,5);ctx.rect(4,5,6,5);
+      line(0,-5,0,0,-7,0,-7,5);line(0,0,7,0,7,5);break;
+  }
+  ctx.stroke();ctx.restore();
+}
 function paintField(layer,clock){
   const {ctx,w,h,kind}=layer;if(!w||!h)return;
   const dark=kind==='dark',strip=kind==='band';
@@ -114,16 +146,16 @@ function paintField(layer,clock){
     ctx.strokeStyle=dark?'rgba(183,208,123,'+(0.085+(k%3)*.035)+')':'rgba(103,124,54,'+((strip?.075:.10)+(k%3)*.028)+')';
     ctx.stroke();
   }
-  // Small moving signals trace selected paths; no interaction or layout is blocked.
-  const signals=strip?3:w<600?5:8;
+  // Route a small number of evenly distributed cloud icons along existing curves.
+  const signals=strip?3:w<600?5:6;
+  const iconSize=strip?17:w<600?19:22;
+  const pad=iconSize*1.1;
   for(let n=0;n<signals;n++){
-    const k=(n*3+1)%count;
-    const progress=((clock*(.000035+(n%3)*.000006)+n*.173+scrollPhase*.12)%1+1)%1;
-    const x=progress*w,y=yAt(x,k),r=strip?1.8:2.3;
-    ctx.beginPath();ctx.arc(x,y,r+3,0,Math.PI*2);
-    ctx.fillStyle=dark?'rgba(212,245,66,.10)':'rgba(107,130,50,.10)';ctx.fill();
-    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
-    ctx.fillStyle=dark?'rgba(212,245,66,.66)':'rgba(103,128,45,.48)';ctx.fill();
+    const k=Math.floor((n+.5)*count/signals);
+    const progress=((clock*(.032+n%3*.005)/(w+2*pad)+n*.181+scrollPhase*.12)%1+1)%1;
+    const x=progress*(w+2*pad)-pad,y=yAt(x,k);
+    const fade=Math.max(0,Math.min(1,(x+pad)/pad,(w+pad-x)/pad));
+    paintInfraIcon(ctx,(n+(strip?2:0))%6,x,y,iconSize,dark,fade);
   }
 }
 function drawFields(t){
