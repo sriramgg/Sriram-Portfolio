@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="265" viewBox="0 0 960 265" role="img" aria-labelledby="title desc">
+<title id="title">From repository to recruiter</title><desc id="desc">Source code on main, published by GitHub Pages over HTTPS, delivered as an interactive static portfolio in the browser.</desc>
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#d4f542" stroke-opacity=".055"/></pattern><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#21271d"/><stop offset="1" stop-color="#141713"/></linearGradient><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d4f542"/></marker></defs>
+<rect x=".5" y=".5" width="959" height="264" rx="14" fill="url(#bg)" stroke="#566145"/>
+<rect x="1" y="1" width="958" height="263" rx="14" fill="url(#grid)"/>
+<text x="34" y="48" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="29" fill="#f2f0e5">From repository to recruiter</text>
+<circle cx="925" cy="32" r="5" fill="#d4f542"/><path d="M764 32h143" stroke="#d4f542" stroke-opacity=".35" stroke-dasharray="3 7"/>
+<g stroke="#d4f542" stroke-width="1.5" fill="none" marker-end="url(#arrow)"><path d="M304 121H346"/><path d="M614 121H656"/></g>
+<g font-family="Arial, Helvetica, sans-serif">
+<g transform="translate(34 77)">
+<rect width="270" height="143" rx="9" fill="#141813" stroke="#626e50"/><path d="M21 24h21m-15-7-7 7 7 7m9-14 7 7-7 7" stroke="#d4f542" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="30" font-weight="700" font-size="18" fill="#d4f542">Source</text>
+<text x="20" y="74" font-weight="700" font-size="22" fill="#f2f0e5">Version-controlled</text><text x="20" y="101" font-size="14" fill="#c4c9b8">HTML · CSS · JavaScript</text><text x="20" y="123" font-size="12" fill="#a6ad98">GitHub / main branch</text>
+</g>
+<g transform="translate(346 77)">
+<rect width="268" height="143" rx="9" fill="#20271a" stroke="#d4f542" stroke-opacity=".8"/><path d="M18 30l13-15 13 15M31 15v27" stroke="#d4f542" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="30" font-weight="700" font-size="18" fill="#d4f542">Delivery</text>
+<text x="20" y="74" font-weight="700" font-size="22" fill="#f2f0e5">GitHub Pages</text><text x="20" y="101" font-size="14" fill="#c4c9b8">Static site publishing</text><text x="20" y="123" font-size="12" fill="#a6ad98">HTTPS · No build step</text>
+</g>
+<g transform="translate(656 77)">
+<rect width="270" height="143" rx="9" fill="#141813" stroke="#626e50"/><rect x="20" y="15" width="25" height="20" rx="3" stroke="#d4f542" stroke-width="2" fill="none"/><path d="M21 21h23M25 18h2m3 0h2" stroke="#d4f542" stroke-width="1.5" stroke-linecap="round"/>
+<text x="56" y="30" font-weight="700" font-size="18" fill="#d4f542">Experience</text>
+<text x="20" y="74" font-weight="700" font-size="22" fill="#f2f0e5">Interactive portfolio</text><text x="20" y="101" font-size="14" fill="#c4c9b8">Canvas · Project evidence</text><text x="20" y="123" font-size="12" fill="#a6ad98">Architecture · Recruiter brief</text>
+</g></g>
+<path d="M34 240H926" stroke="#84926a" stroke-opacity=".38"/><path d="M34 240H284" stroke="#d4f542" stroke-width="2"/>
+</svg>
