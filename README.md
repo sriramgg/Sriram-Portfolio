@@ -54,13 +54,20 @@ flowchart LR
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 
-## About this portfolio
+## Behind the portfolio
 
-The site is built with HTML, CSS and JavaScript, including a canvas-based interactive particle experience, animated ambient background, evidence-linked capability explorer, architecture case studies and a recruiter brief.
+![From repository to recruiter: source, delivery and browser experience](assets/readme/portfolio-system.svg)
 
-**Deployment:** GitHub Pages, root of the `main` branch, HTTPS. No build step or ChatGPT subscription is required to view the site.
+Built as a lightweight static experience with interactive cloud visualizations, project architecture walkthroughs and a recruiter-focused summary. Delivered directly from the `main` branch with GitHub Pages and HTTPS.
 
-### Run locally
+**[Explore the live experience →](https://sriramgg.github.io/Sriram-Portfolio/)**
+
+<details>
+<summary><strong>Developer quickstart — run locally &amp; explore the source</strong></summary>
+
+### Launch the site
+
+Requires Git and Python 3.
 
 ```bash
 git clone https://github.com/sriramgg/Sriram-Portfolio.git
@@ -68,28 +75,33 @@ cd Sriram-Portfolio
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`.
+Open [localhost:8000](http://localhost:8000).
 
-### Repository structure
+### Source guide
 
-```text
-Sriram-Portfolio/
-├── index.html
-├── style.css
-├── app.js
-├── Sriram-GG-Resume.pdf
-├── .nojekyll
-└── README.md
-```
+| File | Responsibility |
+|---|---|
+| `index.html` | Portfolio layout, sections and recruiter brief |
+| `style.css` | Visual identity, responsive styles and animations |
+| `app.js` | Canvas rendering, interactive capabilities and project details |
+| `assets/readme/` | Original SVG wordmark, badges and architecture graphic |
+| `Sriram-GG-Resume.pdf` | Downloadable resume |
+| `.nojekyll` | Enables direct static-file publishing |
 
-## Connect
+</details>
 
-- **Portfolio:** [sriramgg.github.io/Sriram-Portfolio/](https://sriramgg.github.io/Sriram-Portfolio/)
-- **LinkedIn:** [linkedin.com/in/sriiram](https://www.linkedin.com/in/sriiram)
-- **Email:** [sriramgg.cloud@gmail.com](mailto:sriramgg.cloud@gmail.com)
+---
 
 <div align="center">
-  
-**Sriram G G — build, automate, operate.**
+
+## Let's build reliable systems.
+
+Open to Cloud Engineering, DevOps and Infrastructure Operations opportunities.
+
+[![Explore portfolio](assets/readme/portfolio.svg)](https://sriramgg.github.io/Sriram-Portfolio/) [![LinkedIn](assets/readme/linkedin.svg)](https://www.linkedin.com/in/sriiram) [![Email](assets/readme/email.svg)](mailto:sriramgg.cloud@gmail.com)
+
+**[Download resume](Sriram-GG-Resume.pdf)**
+
+`Sriram G G · Build. Automate. Operate.`
 
 </div>
