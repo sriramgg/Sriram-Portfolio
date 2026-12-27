@@ -1,6 +1,6 @@
 <div align="center">
 
-# Sriram G G
+# ![Sriram G G — engineering portfolio](assets/readme/sriram-wordmark.svg)
 
 ### Cloud Infrastructure · DevOps · Applied AI
 
