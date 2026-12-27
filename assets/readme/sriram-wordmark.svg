@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" role="img" aria-labelledby="title desc">
-<title id="title">Sriram G G.</title><desc id="desc">A bold ivory name on charcoal, with an abstract lime-green cloud network.</desc>
+<title id="title">Sriram G G.</title><desc id="desc">A lime SG monogram and bold ivory name on charcoal, with an abstract lime-green cloud network.</desc>
 <defs>
 <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#20251d"/><stop offset="1" stop-color="#10130f"/></linearGradient>
 <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#c9ed8b" stroke-opacity=".065" stroke-width="1"/></pattern>
@@ -15,11 +15,15 @@
 <rect width="960" height="220" fill="url(#grid)"/>
 <circle cx="806" cy="110" r="166" fill="url(#glow)"/>
 <path d="M0 15H138M0 205H330M960 15H873M960 205H824" stroke="#d4f542" stroke-opacity=".65" stroke-width="2"/>
-<g transform="translate(49 47)">
-<path d="M0 0h20M0 0v20" fill="none" stroke="#d4f542" stroke-width="2"/>
-<text x="0" y="98" fill="#f2f0e5" font-family="Arial, Helvetica, sans-serif" font-size="83" font-weight="800" letter-spacing="-4">Sriram G G<tspan fill="#d4f542">.</tspan></text>
+<g transform="translate(89 110) rotate(-5)">
+<rect x="-43" y="-43" width="86" height="86" rx="10" fill="#10130f" stroke="#d4f542" stroke-width="1.5"/>
+<rect x="-37" y="-37" width="74" height="74" rx="7" fill="none" stroke="#d4f542" stroke-opacity=".16"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="36" fill="#d4f542" text-anchor="middle"><text x="-3" y="-3">S</text><text x="4" y="29">G</text></g>
+</g>
+<g transform="translate(153 47)">
+<text x="0" y="98" fill="#f2f0e5" font-family="Arial, Helvetica, sans-serif" font-size="77" font-weight="800" letter-spacing="-4">Sriram G G<tspan fill="#d4f542">.</tspan></text>
 <rect y="123" width="54" height="3" rx="1.5" fill="#d4f542"/>
-<path d="M64 124.5H534" stroke="#f2f0e5" stroke-opacity=".17"/>
+<path d="M64 124.5H486" stroke="#f2f0e5" stroke-opacity=".17"/>
 </g>
 <g transform="translate(800 110)" fill="none" stroke="#d4f542">
 <circle r="87" stroke-opacity=".13"/>
