@@ -16,3 +16,50 @@
 #recruiter-mobile{display:none}
 @media(max-width:900px){.name{font-size:12.9vw}}
 @media(max-width:680px){.name{font-size:13.5vw;letter-spacing:-.05em}.contact h2{letter-spacing:-.055em}#recruiter-mobile{display:block;text-align:left;padding:0;border:0;background:none;font-weight:600;font-size:15px}}
+
+/* Engineering field: subtle animated background, persistent scroll orientation and capability studio. */
+body{isolation:isolate}
+#ambient{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.83}
+.scroll-progress{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#7d9731,#d4f542);transform:scaleX(0);transform-origin:left;z-index:30;pointer-events:none}
+.hero{position:relative}.hero-grid{position:relative;z-index:1}
+.skills-section{position:relative;isolation:isolate;overflow:hidden;background:#192319}
+.skill-field{position:absolute;z-index:-1;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 88% 20%,#657f2d36,transparent 54%)}
+.skill-field i{position:absolute;right:-18%;top:-50%;width:77%;height:125%;border:1px solid #bfd95b24;border-radius:50%;transform:rotate(-22deg);animation:fieldMotion 13s ease-in-out infinite alternate}
+.skill-field i:nth-child(2){right:-25%;top:-47%;width:84%;height:133%;animation-delay:-4s;border-color:#a4bf4e20}
+.skill-field i:nth-child(3){right:-32%;top:-44%;width:92%;height:142%;animation-delay:-8s;border-color:#a4bf4e15}
+@keyframes fieldMotion{to{transform:translate(-6%,8%) rotate(-12deg) scale(1.1)}}
+.capability-shell{display:grid;grid-template-columns: minmax(235px,.37fr) minmax(0,1fr);border:1px solid #5b6c49;border-radius:15px;background:#1e291acb;overflow:hidden;box-shadow:0 18px 70px #0d150b44}
+.capability-nav{display:flex;flex-direction:column;border-right:1px solid #526342}
+.capability-nav button{display:flex;align-items:center;gap:13px;text-align:left;padding:22px 16px;border:0;border-bottom:1px solid #526342;background:none;color:#e9ecd9;min-height:91px;transition:background .2s,color .2s}
+.capability-nav button:last-child{border-bottom:0}
+.capability-nav button[aria-selected=true]{background:var(--lime);color:#192319}
+.capability-nav button:hover:not([aria-selected=true]){background:#32482a}
+.cap-symbol{width:37px;height:37px;flex:0 0 37px;border:1px solid currentColor;border-radius:9px;display:grid;place-items:center;font-size:24px;font-family:var(--head);line-height:1}
+.capability-nav button strong,.capability-nav button small{display:block}
+.capability-nav button strong{font:700 17px/1.15 var(--head);letter-spacing:-.035em}.capability-nav button small{font-size:13px;margin-top:4px;opacity:.77}
+.cap-selector{margin-left:auto;font-size:19px}
+.capability-detail{display:grid;grid-template-columns:1.15fr .85fr;min-height:370px;gap:16px;padding:32px;align-items:center;position:relative;isolation:isolate}
+.cap-content{position:relative;z-index:1;animation:capIn .35s ease-out both}
+@keyframes capIn{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.cap-label{font:500 12px var(--mono);letter-spacing:1px;color:#d4f542}
+.cap-content h3{font:750 clamp(1.75rem,3.4vw,3rem)/1.04 var(--head);letter-spacing:-.045em;margin:10px 0 12px;color:#f0f3df}
+.cap-content p{font-size:16px;color:#c3cbb8;margin:0;max-width:510px}
+.cap-tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.cap-tools span{font-size:12px;border:1px solid #687c51;padding:4px 8px;border-radius:5px;background:#304129;color:#e0e9c7}
+.cap-focus{list-style:none;padding:0;margin:18px 0;color:#d8dfcb;font-size:14px;display:grid;gap:7px}
+.cap-focus li{display:flex;gap:8px;align-items:start}.cap-focus li:before{content:'✳';color:var(--lime)}
+.cap-proof{display:block;text-align:left;padding:9px 13px;background:#d4f542;border:1px solid #e2fb8c;border-radius:7px;color:#20291a;font-size:12px}
+.cap-proof strong{display:block;font-size:14px;margin-top:2px}.cap-proof:hover{background:#ecffa2}
+.cap-visual{height:240px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#546b2e5c,transparent 67%);border:1px solid #617c443b;border-radius:12px}
+.cap-visual:before{content:'';position:absolute;inset:0;background:radial-gradient(#a4c76966 1px,transparent 1px);background-size:20px 20px;mask-image:radial-gradient(ellipse,#000,transparent 82%)}
+.cap-orbit{position:absolute;width:74%;height:53%;border:1px solid #a6d85d9c;border-radius:50%;transform:rotate(-25deg);animation:orbitA 10s linear infinite alternate}
+.orbit-two{transform:rotate(25deg);border-style:dashed;animation:orbitB 12s linear infinite alternate}
+@keyframes orbitA{to{transform:rotate(45deg) scale(.92)}}@keyframes orbitB{to{transform:rotate(-45deg) scale(.95)}}
+.cap-core{position:relative;width:82px;height:82px;display:grid;place-items:center;background:#d4f542;color:#263b14;font:600 53px var(--head);border:1px solid #edff9b;border-radius:22px;box-shadow:0 0 38px #c4fe3565;transform:rotate(-8deg);animation:capFloat 4s ease-in-out infinite alternate}
+@keyframes capFloat{to{transform:translateY(-10px) rotate(5deg)}}
+.cap-satellite{position:absolute;width:12px;height:12px;border:1px solid #d4f542;border-radius:3px;background:#b8ef4d;box-shadow:0 0 12px #d4f54270}.sat-top{top:15%;left:48%}.sat-bottom{bottom:15%;right:48%}.sat-left{top:49%;left:13%}.sat-right{top:49%;right:13%}
+.cap-visual.delivery{background:radial-gradient(circle,#277c715c,transparent 67%)}.delivery .cap-core{background:#adf1dd;border-color:#d1fdf1;color:#17473d}.ops .cap-core{background:#ffba8a;border-color:#ffe5c3;color:#5b3518}.ai .cap-core{background:#d9b7ff;border-color:#e9d7ff;color:#472575}
+.proof-note{font-size:13px;color:#aab6a1;margin-top:13px}
+@media(max-width:950px){.capability-detail{grid-template-columns:1fr;padding:24px}.cap-visual{height:150px}.capability-nav button{min-height:110px}}
+@media(max-width:680px){.capability-shell{grid-template-columns:1fr}.capability-nav{display:grid;grid-template-columns:1fr 1fr;border-right:0;border-bottom:1px solid #526342}.capability-nav button{padding:12px;min-height:75px;border-bottom:1px solid #526342;border-right:1px solid #526342;gap:7px}.capability-nav button strong{font-size:14px}.capability-nav button small{font-size:11px}.cap-symbol{width:29px;height:29px;flex-basis:29px;font-size:19px}.cap-selector{display:none}.capability-detail{padding:18px}.cap-content h3{font-size:1.9rem}.cap-visual{height:135px}.cap-core{width:55px;height:55px;border-radius:12px;font-size:35px}.proof-note{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.skill-field i,.cap-orbit,.cap-core{animation:none!important}}
