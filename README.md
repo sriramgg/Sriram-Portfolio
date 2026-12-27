@@ -37,11 +37,27 @@ flowchart LR
 
 | Project | Engineering focus | Source / walkthrough |
 |---|---|---|
-| Azure Infrastructure Automation | Terraform, Azure VNets, NSGs, monitoring | [Repository](https://github.com/sriramgg/Azure-3tier-infra) |
+| Azure Infrastructure Automation | Terraform, Azure VNets, subnets and NSGs | [Repository](https://github.com/sriramgg/Azure-3tier-infra) |
 | Cloud-Native GitOps Engine | GitHub Actions, Docker, AKS deployment resources | [Repository](https://github.com/sriramgg/Azure-Gitops-Engine) |
 | Azure DevOps CI Pipeline | YAML, automated tests, dependency and security scans | [Portfolio](https://sriramgg.github.io/Sriram-Portfolio/#work) |
 | JobGuard AI | Python, FastAPI, ML classification and domain checks | [Repository](https://github.com/sriramgg/JobGuardAI) |
 | AURA-HITL | Uncertainty detection and human-review workflow design | [Portfolio](https://sriramgg.github.io/Sriram-Portfolio/#work) |
+
+## Verified execution evidence
+
+| Evidence | Observed result | Source |
+|---|---|---|
+| Cloud-Native GitOps Engine CI | Successful run #12 in 20 seconds; test-build passed, Azure deployment skipped | [Open run](https://github.com/sriramgg/Azure-Gitops-Engine/actions/runs/46134232627) |
+| Release Tracker API tests | 5 passed, 1 warning; Docker build passed | [Open test job](https://github.com/sriramgg/ai-assisted-delivery-pipeline/actions/runs/45791052079/job/139809870963) |
+| Terraform infrastructure | 3 subnets and 3 associated NSGs defined in code | [Open configuration](https://github.com/sriramgg/Azure-3tier-infra/blob/958a3645b5458d3dd5462a7ad40e0f3aff1a4937/main.tf) |
+
+[![Actual GitHub Actions summary: CI succeeded; Azure deployment skipped](assets/evidence/gitops-ci-run.png)](https://github.com/sriramgg/Azure-Gitops-Engine/actions/runs/46134232627)
+
+**Troubleshooting case:** A container smoke test failed with a connection reset. The readiness check was changed to poll the health endpoint and report startup failures; the next run passed. [Failed job](https://github.com/sriramgg/Azure-Gitops-Engine/actions/runs/46133780725/job/140944482458) · [Fix](https://github.com/sriramgg/Azure-Gitops-Engine/commit/6e8fc0809591b3e5a0d02e47a77990196355c828) · [Successful job](https://github.com/sriramgg/Azure-Gitops-Engine/actions/runs/46134232627/job/140945856709).
+
+AKS deployment configuration is published, but an executed cluster rollout has not been verified in these records.
+
+**[Explore architecture and evidence in the portfolio](https://sriramgg.github.io/Sriram-Portfolio/#evidence)**
 
 ## Technical toolkit
 
@@ -85,6 +101,7 @@ Open [localhost:8000](http://localhost:8000).
 | `style.css` | Visual identity, responsive styles and animations |
 | `app.js` | Canvas rendering, interactive capabilities and project details |
 | `assets/readme/` | Original SVG wordmark, badges and architecture graphic |
+| `assets/evidence/` | Actual screenshots of public CI runs |
 | `Sriram-GG-Resume.pdf` | Downloadable resume |
 | `.nojekyll` | Enables direct static-file publishing |
 
