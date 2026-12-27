@@ -60,12 +60,105 @@ if(!reduce)frame=requestAnimationFrame(draw)}
 if(!reduce)frame=requestAnimationFrame(draw);else draw(0);
 
 
-// Ambient animated field: faint contour lines on the paper canvas, with scroll-reactive movement.
-const ambient=document.querySelector('#ambient'),ambientCtx=ambient.getContext('2d');
-let ambientWidth=0,ambientHeight=0,ambientDpr=1,scrollY=window.scrollY,ambientRAF=0;
-function resizeAmbient(){ambientDpr=Math.min(window.devicePixelRatio||1,1.5);ambientWidth=window.innerWidth;ambientHeight=window.innerHeight;ambient.width=Math.round(ambientWidth*ambientDpr);ambient.height=Math.round(ambientHeight*ambientDpr);ambientCtx.setTransform(ambientDpr,0,0,ambientDpr,0,0);if(reduce)drawAmbient(0)}
-function drawAmbient(now){const w=ambientWidth,h=ambientHeight;if(!w||!h)return;ambientCtx.clearRect(0,0,w,h);const time=reduce?0:now*.00015;const offset=scrollY*.08;const gl=ambientCtx.createRadialGradient(w*.7,h*.14,0,w*.7,h*.14,w*.58);gl.addColorStop(0,'rgba(212,245,66,.12)');gl.addColorStop(1,'rgba(212,245,66,0)');ambientCtx.fillStyle=gl;ambientCtx.fillRect(0,0,w,h);ambientCtx.lineWidth=.75;for(let k=0;k<15;k++){ambientCtx.beginPath();for(let x=-20;x<=w+20;x+=14){const y=h*.16+k*22+Math.sin(x*.0043+time+k*.07+offset*.004)*40+Math.sin(x*.008-time*.7+k*.15)*16+Math.cos(x*.0028+k*.08)*h*.21;if(x===-20)ambientCtx.moveTo(x,y);else ambientCtx.lineTo(x,y)}ambientCtx.strokeStyle='rgba(105,125,42,'+(0.043+(k%3)*.015)+')';ambientCtx.stroke()}if(!reduce&&!document.hidden)ambientRAF=requestAnimationFrame(drawAmbient)}
-window.addEventListener('resize',resizeAmbient,{passive:true});resizeAmbient();
-function updateScroll(){scrollY=window.scrollY;const max=document.documentElement.scrollHeight-window.innerHeight;document.querySelector('.scroll-progress').style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';if(reduce)drawAmbient(0)}
-window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();if(!reduce)ambientRAF=requestAnimationFrame(drawAmbient);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(ambientRAF);else if(!reduce)ambientRAF=requestAnimationFrame(drawAmbient)});
+// A continuous, palette-aware signal field: shared motion on the page and opaque sections.
+const ambientMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const ambientLayers=[];
+let ambientPaused=ambientMotion.matches,ambientRAF=0,ambientClock=0,ambientLast=0,ambientPaint=0,ambientScroll=window.scrollY;
+const fieldPointer={x:.5,y:.5,sx:.5,sy:.5};
+const toggleAmbient=document.querySelector('#ambient-toggle');
+function addField(canvas,kind,section=null){
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  const layer={canvas,ctx,kind,section,w:0,h:0,visible:!section};
+  ambientLayers.push(layer);
+  return layer;
+}
+const paperField=addField(document.querySelector('#ambient'),'paper');
+for(const [selector,kind] of [['.band','band'],['.skills-section','dark'],['.contact','dark']]){
+  const section=document.querySelector(selector);
+  if(!section)continue;
+  const canvas=document.createElement('canvas');
+  canvas.className='section-ambient';canvas.setAttribute('aria-hidden','true');
+  section.prepend(canvas);
+  addField(canvas,kind,section);
+}
+function fitField(layer){
+  const b=layer.canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.5);
+  layer.w=b.width;layer.h=b.height;
+  layer.canvas.width=Math.round(b.width*dpr);layer.canvas.height=Math.round(b.height*dpr);
+  layer.ctx.setTransform(dpr,0,0,dpr,0,0);
+  paintField(layer,ambientClock);
+}
+function paintField(layer,clock){
+  const {ctx,w,h,kind}=layer;if(!w||!h)return;
+  const dark=kind==='dark',strip=kind==='band';
+  const phase=clock*.00029+ambientScroll*.0007;
+  const count=strip?4:Math.min(13,Math.max(7,Math.round(h/66)));
+  const amplitude=strip?Math.min(18,h*.12):Math.min(68,h*.12);
+  const scrollPhase=layer.section?layer.section.offsetTop*.00055:0;
+  const drift=(fieldPointer.sx-.5)*.3;
+  const yAt=(x,k)=>h*(.05+(k/(count-1))*.90)+Math.sin(x*.004+phase+k*.37+scrollPhase+drift)*amplitude+Math.cos(x*.0072-phase*.7+k*.30+scrollPhase)*amplitude*.25;
+  ctx.clearRect(0,0,w,h);
+  const gx=w*(.62+.12*Math.sin(phase*.72)),gy=h*(.40+.15*Math.cos(phase*.58)+(fieldPointer.sy-.5)*.08);
+  const glow=ctx.createRadialGradient(gx,gy,0,gx,gy,Math.max(w*.48,h*.52));
+  glow.addColorStop(0,dark?'rgba(184,215,91,.10)':strip?'rgba(144,162,75,.09)':'rgba(191,211,101,.15)');
+  glow.addColorStop(1,dark?'rgba(184,215,91,0)':'rgba(144,162,75,0)');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+  ctx.lineWidth=dark?1:.8;
+  const step=w<600?12:18;
+  for(let k=0;k<count;k++){
+    ctx.beginPath();
+    for(let x=-step;x<=w+step;x+=step){
+      const y=yAt(x,k);if(x===-step)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle=dark?'rgba(183,208,123,'+(0.085+(k%3)*.035)+')':'rgba(103,124,54,'+((strip?.075:.10)+(k%3)*.028)+')';
+    ctx.stroke();
+  }
+  // Small moving signals trace selected paths; no interaction or layout is blocked.
+  const signals=strip?3:w<600?5:8;
+  for(let n=0;n<signals;n++){
+    const k=(n*3+1)%count;
+    const progress=((clock*(.000035+(n%3)*.000006)+n*.173+scrollPhase*.12)%1+1)%1;
+    const x=progress*w,y=yAt(x,k),r=strip?1.8:2.3;
+    ctx.beginPath();ctx.arc(x,y,r+3,0,Math.PI*2);
+    ctx.fillStyle=dark?'rgba(212,245,66,.10)':'rgba(107,130,50,.10)';ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=dark?'rgba(212,245,66,.66)':'rgba(103,128,45,.48)';ctx.fill();
+  }
+}
+function drawFields(t){
+  if(ambientPaused||document.hidden){ambientRAF=0;return}
+  if(!ambientLast)ambientLast=t;
+  ambientClock+=Math.min(50,t-ambientLast);ambientLast=t;
+  if(t-ambientPaint>=32){
+    ambientPaint=t;
+    fieldPointer.sx+=(fieldPointer.x-fieldPointer.sx)*.06;fieldPointer.sy+=(fieldPointer.y-fieldPointer.sy)*.06;
+    for(const layer of ambientLayers)if(layer.visible)paintField(layer,ambientClock);
+  }
+  ambientRAF=requestAnimationFrame(drawFields);
+}
+function syncFieldMotion(){
+  cancelAnimationFrame(ambientRAF);ambientRAF=0;ambientLast=0;
+  if(toggleAmbient)toggleAmbient.textContent=ambientPaused?'Resume background motion':'Pause background motion';
+  if(ambientPaused){for(const layer of ambientLayers)paintField(layer,ambientClock)}
+  else if(!document.hidden)ambientRAF=requestAnimationFrame(drawFields);
+}
+const fieldResize=new ResizeObserver(entries=>{
+  for(const entry of entries){const layer=ambientLayers.find(l=>l.canvas===entry.target);if(layer)fitField(layer)}
+});
+for(const layer of ambientLayers){fitField(layer);fieldResize.observe(layer.canvas)}
+const fieldVisibility=new IntersectionObserver(entries=>{
+  for(const entry of entries){const layer=ambientLayers.find(l=>l.section===entry.target);if(layer){layer.visible=entry.isIntersecting;if(layer.visible&&ambientPaused)paintField(layer,ambientClock)}}
+},{rootMargin:'80px'});
+for(const layer of ambientLayers)if(layer.section)fieldVisibility.observe(layer.section);
+window.addEventListener('pointermove',event=>{if(event.pointerType==='mouse'){fieldPointer.x=event.clientX/Math.max(1,innerWidth);fieldPointer.y=event.clientY/Math.max(1,innerHeight)}},{passive:true});
+function updateScroll(){
+  ambientScroll=window.scrollY;
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  document.querySelector('.scroll-progress').style.transform='scaleX('+(max>0?Math.min(1,ambientScroll/max):0)+')';
+}
+window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+if(toggleAmbient)toggleAmbient.addEventListener('click',()=>{ambientPaused=!ambientPaused;syncFieldMotion()});
+ambientMotion.addEventListener('change',event=>{ambientPaused=event.matches;syncFieldMotion()});
+document.addEventListener('visibilitychange',syncFieldMotion);
+syncFieldMotion();
