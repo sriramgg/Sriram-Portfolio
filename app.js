@@ -94,7 +94,7 @@ function paintInfraIcon(ctx,type,x,y,size,dark,opacity){
   ctx.save();ctx.translate(x,y);ctx.scale(size/24,size/24);ctx.globalAlpha=opacity;
   ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);
   ctx.fillStyle=dark?'rgba(24,36,20,.94)':'rgba(241,240,233,.94)';ctx.fill();
-  ctx.strokeStyle=dark?'#d7ef94':'#40511e';ctx.lineWidth=1.85;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle=dark?'#a8ba78':'#75834f';ctx.lineWidth=1.85;ctx.lineCap='round';ctx.lineJoin='round';
   const line=(...points)=>{ctx.moveTo(points[0],points[1]);for(let i=2;i<points.length;i+=2)ctx.lineTo(points[i],points[i+1])};
   ctx.beginPath();
   switch(type){
