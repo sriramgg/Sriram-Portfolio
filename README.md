@@ -16,7 +16,16 @@ Azure Fundamentals certified | Infrastructure automation | CI/CD | Containerized
 
 Azure Fundamentals-certified engineering graduate with hands-on experience in infrastructure automation, containerized delivery, CI/CD and Python API development. Internship exposure includes Docker-based ML workflows, ETL, Azure Log Analytics, REST API testing and experiment tracking.
 
-Focused on entry-level Cloud Engineering, DevOps and Infrastructure Operations roles that value repeatable deployments, operational visibility and disciplined troubleshooting.
+Focused on entry-level Cloud Engineering, DevOps, Cloud Support and Technical Support roles that value repeatable deployments, operational visibility and disciplined troubleshooting. Available to join immediately; based in Salem, open to Bengaluru and remote India.
+
+## Role-specific resumes
+
+| Resume | Focus | PDF |
+|---|---|---|
+| Cloud & DevOps | Azure infrastructure, CI/CD, containers, Terraform, Kubernetes configuration | [View / download](Sriram-GG-Cloud-DevOps-Trainee.pdf) |
+| Cloud Technical Support | Linux, networking, monitoring, REST API testing, SQL and troubleshooting | [View / download](Sriram-GG-Cloud-Technical-Support.pdf) |
+
+[Choose a resume on the portfolio](https://sriramgg.github.io/Sriram-Portfolio/#resumes).
 
 ## Engineering workflow
 
@@ -102,7 +111,9 @@ Open [localhost:8000](http://localhost:8000).
 | `app.js` | Canvas rendering, interactive capabilities and project details |
 | `assets/readme/` | Original SVG wordmark, badges and architecture graphic |
 | `assets/evidence/` | Actual screenshots of public CI runs |
-| `Sriram-GG-Resume.pdf` | Downloadable resume |
+| `Sriram-GG-Cloud-DevOps-Trainee.pdf` | Cloud / DevOps resume |
+| `Sriram-GG-Cloud-Technical-Support.pdf` | Cloud / technical support resume |
+| `Sriram-GG-Resume.pdf` | Backward-compatible copy of the primary DevOps resume |
 | `.nojekyll` | Enables direct static-file publishing |
 
 </details>
@@ -113,11 +124,11 @@ Open [localhost:8000](http://localhost:8000).
 
 ## Let's build reliable systems.
 
-Open to Cloud Engineering, DevOps and Infrastructure Operations opportunities.
+Open to Cloud Engineering, DevOps and Cloud / Technical Support opportunities.
 
 [![Explore portfolio](assets/readme/portfolio.svg)](https://sriramgg.github.io/Sriram-Portfolio/) [![LinkedIn](assets/readme/linkedin.svg)](https://www.linkedin.com/in/sriiram) [![Email](assets/readme/email.svg)](mailto:sriramgg.cloud@gmail.com)
 
-**[Download resume](Sriram-GG-Resume.pdf)**
+**[Cloud / DevOps resume](Sriram-GG-Cloud-DevOps-Trainee.pdf) · [Technical Support resume](Sriram-GG-Cloud-Technical-Support.pdf)**
 
 `Sriram G G · Build. Automate. Operate.`
 
